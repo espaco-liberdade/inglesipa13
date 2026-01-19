@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 13: Desafios da Memória – Passado Simples com Verbos Irregulares Comuns</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1, h2, h3, h4 { color: #2c3e50; }
+        h1 {
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            color: #2980b9;
+        }
+        h2 { border-left: 5px solid #3498db; padding-left: 10px; margin-top: 30px; }
+        
+        /* Navegação */
+        .nav-menu { text-align: center; margin: 20px 0; }
+        .btn-menu {
+            display: inline-block;
+            background-color: #34495e;
+            color: #ffffff;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-menu:hover { background-color: #2c3e50; transform: translateY(-2px); }
+
+        /* Caixas de Texto */
+        .theme-intro {
+            background-color: #eaf2f8;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+        .nota-gramatical, .nota-dica, .secao-exercicios, .tarefa-extra, .secao-gabarito {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-left: 5px solid #f39c12;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .nota-dica { border-left-color: #16a085; background-color: #e8f8f5; }
+        .tarefa-extra { border-left-color: #9b59b6; background-color: #fbf6fd; }
+        .secao-gabarito { border-left-color: #2ecc71; background-color: #f0fff4; }
+
+        /* Tabelas Otimizadas */
+        .table-responsive-wrapper { overflow-x: auto; margin: 20px 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+            background-color: #fff;
+        }
+        th, td {
+            border: 1px solid #dcdcdc;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th { background-color: #34495e; color: #fff; }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+
+        /* Estilos de Texto e IPA */
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background-color: #eee;
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: #c0392b;
+            display: inline-block;
+            margin: 2px 0;
+        }
+        .character-portuguese-phonetics {
+            font-style: italic;
+            color: #27ae60;
+            display: block;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+        .translation-line {
+            display: block;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 4px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 2px;
+        }
+        
+        /* Botões de Áudio */
+        .audio-link {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1.3em;
+            color: #3498db;
+            vertical-align: middle;
+            transition: transform 0.2s;
+        }
+        .audio-link:hover { transform: scale(1.2); color: #2980b9; }
+        
+        .example-word { font-weight: bold; color: #2980b9; }
+        .fill-in-blank {
+            display: inline-block;
+            width: 100px;
+            border-bottom: 2px solid #7f8c8d;
+            text-align: center;
+            color: #2980b9;
+            font-weight: bold;
+        }
+        
+        /* Listas */
+        ul.no-bullets { list-style-type: none; padding: 0; }
+        ul.no-bullets li { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+        .exercise-list { list-style-type: decimal; padding-left: 20px; }
+        .exercise-list li { margin-bottom: 15px; }
+        .quiz-options { list-style-type: lower-alpha; padding-left: 20px; }
+
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            table { font-size: 0.85em; }
+            th, td { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Menu Superior -->
+        <div class="nav-menu">
+            <a href="https://espaco-liberdade.github.io/inglesipa/" class="btn-menu">⬅ Voltar ao Menu</a>
+        </div>
+
+        <h1>Aula 13: Desafios da Memória – Passado Simples com Verbos Irregulares Comuns 🎢🧠<br>(Memory Challenges – Simple Past with Common Irregular Verbs)</h1>
+
+        <div class="theme-intro">
+            <p>Olá! Bem-vindo(a) à Aula 13! 🌟</p>
+            <p>Na aula passada, vimos que para a maioria dos verbos (os regulares), basta adicionar "-ed" para formar o passado. Mas, o inglês tem muitos verbos que não seguem essa regra: são os <strong>Verbos Irregulares (Irregular Verbs)</strong>. Eles mudam de forma completamente ou, às vezes, nem mudam! O tema será <strong>Relatos de viagens passadas, férias e experiências inesquecíveis</strong>. Vamos treinar nossa memória! ✈️🌍📸</p>
+        </div>
+
+        <h2>13. Os "Rebeldes": Verbos Irregulares no Passado</h2>
+
+        <section id="irregular-verbs-intro">
+            <h3>13.1 Sem Regra Fixa: A Lista dos Irregulares 📜</h3>
+            <p>Não existe uma regra única para formar o passado dos verbos irregulares. A única maneira é memorizá-los. Mas não se preocupe, vamos focar nos mais comuns e úteis para começar!</p>
+            <p><strong>Importante:</strong> Assim como nos verbos regulares, a forma do passado irregular é a mesma para <strong>todas</strong> as pessoas (I, you, he, she, it, we, they) nas frases afirmativas.</p>
+            <div class="nota-dica">
+                <h4>Dica de Ouro:</h4>
+                <p>Nas <strong>negativas</strong> e <strong>interrogativas</strong>, continuamos usando o auxiliar <strong>DID</strong> e o verbo volta para a <strong>FORMA BASE</strong> (Presente), igualzinho aos verbos regulares!</p>
+                <p>Ex: I <span class="example-word">went</span> (Fui - Afirmativa) → I <span class="example-word">didn't go</span> (Não fui - Negativa).</p>
+            </div>
+        </section>
+
+        <section id="irregular-verbs-list">
+            <h3>13.2 Lista de Verbos Irregulares Essenciais (Top 20)</h3>
+            <p>Aqui estão 20 verbos irregulares muito usados para contar histórias e experiências.</p>
+            <div class="table-responsive-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Verbo (Base)</th>
+                            <th style="width: 25%;">Passado (Irregular)</th>
+                            <th style="width: 55%;">Exemplo, Tradução + Pronúncia + Áudio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 1 -->
+                        <tr><td>Go (Ir)</td><td><strong>Went</strong></td><td>I went to Paris last year. <button onclick="playAudio('I went to Paris last year')" class="audio-link">🔊</button><br><span class="translation-line">Eu fui para Paris ano passado.</span><br><code>/aɪ went tə ˈpærɪs læst jɪr/</code><br><span class="character-portuguese-phonetics">(ÁI UÊNT tã PÉ-rêss LÉST IÍR)</span></td></tr>
+                        <!-- 2 -->
+                        <tr><td>See (Ver)</td><td><strong>Saw</strong></td><td>We saw the Eiffel Tower. <button onclick="playAudio('We saw the Eiffel Tower')" class="audio-link">🔊</button><br><span class="translation-line">Nós vimos a Torre Eiffel.</span><br><code>/wiː sɔː ði ˈaɪfl ˈtaʊər/</code><br><span class="character-portuguese-phonetics">(UÍI SÓ dhí ÁI-fõl TÁU-ãr)</span></td></tr>
+                        <!-- 3 -->
+                        <tr><td>Have (Ter)</td><td><strong>Had</strong></td><td>They had a great time. <button onclick="playAudio('They had a great time')" class="audio-link">🔊</button><br><span class="translation-line">Eles tiveram um ótimo momento.</span><br><code>/ðeɪ hæd ə ɡreɪt taɪm/</code><br><span class="character-portuguese-phonetics">(DHÊI RÉD ã GRÊIT TÁIM)</span></td></tr>
+                        <!-- 4 -->
+                        <tr><td>Do (Fazer)</td><td><strong>Did</strong></td><td>She did her homework. <button onclick="playAudio('She did her homework')" class="audio-link">🔊</button><br><span class="translation-line">Ela fez a lição de casa dela.</span><br><code>/ʃiː dɪd hər ˈhoʊmwɜːrk/</code><br><span class="character-portuguese-phonetics">(XÍI DÊD rãr RÔUM-uãrk)</span></td></tr>
+                        <!-- 5 -->
+                        <tr><td>Get (Obter/Chegar)</td><td><strong>Got</strong></td><td>He got a new job. <button onclick="playAudio('He got a new job')" class="audio-link">🔊</button><br><span class="translation-line">Ele conseguiu um novo emprego.</span><br><code>/hiː ɡɑːt ə nuː dʒɑːb/</code><br><span class="character-portuguese-phonetics">(RÍI GÓT ã NÚU DJÓB)</span></td></tr>
+                        <!-- 6 -->
+                        <tr><td>Make (Fazer)</td><td><strong>Made</strong></td><td>My mom made a cake. <button onclick="playAudio('My mom made a cake')" class="audio-link">🔊</button><br><span class="translation-line">Minha mãe fez um bolo.</span><br><code>/maɪ mɑːm meɪd ə keɪk/</code><br><span class="character-portuguese-phonetics">(MÁI MÓM MÊID ã KÊIK)</span></td></tr>
+                        <!-- 7 -->
+                        <tr><td>Eat (Comer)</td><td><strong>Ate</strong></td><td>We ate pizza yesterday. <button onclick="playAudio('We ate pizza yesterday')" class="audio-link">🔊</button><br><span class="translation-line">Nós comemos pizza ontem.</span><br><code>/wiː eɪt ˈpiːtsə ˈjestərdeɪ/</code><br><span class="character-portuguese-phonetics">(UÍI ÊIT PÍT-sã IÉS-tãr-dei)</span></td></tr>
+                        <!-- 8 -->
+                        <tr><td>Drink (Beber)</td><td><strong>Drank</strong></td><td>I drank orange juice. <button onclick="playAudio('I drank orange juice')" class="audio-link">🔊</button><br><span class="translation-line">Eu bebi suco de laranja.</span><br><code>/aɪ dræŋk ˈɔːrɪndʒ dʒuːs/</code><br><span class="character-portuguese-phonetics">(ÁI DRÉNK Ó-rĩndj DJÚUS)</span></td></tr>
+                        <!-- 9 -->
+                        <tr><td>Take (Pegar/Levar)</td><td><strong>Took</strong></td><td>She took many photos. <button onclick="playAudio('She took many photos')" class="audio-link">🔊</button><br><span class="translation-line">Ela tirou muitas fotos.</span><br><code>/ʃiː tʊk ˈmeni ˈfoʊtoʊz/</code><br><span class="character-portuguese-phonetics">(XÍI TÚK MÉ-ni FÔU-touz)</span></td></tr>
+                        <!-- 10 -->
+                        <tr><td>Buy (Comprar)</td><td><strong>Bought</strong></td><td>He bought a souvenir. <button onclick="playAudio('He bought a souvenir')" class="audio-link">🔊</button><br><span class="translation-line">Ele comprou uma lembrancinha.</span><br><code>/hiː bɔːt ə ˌsuːvəˈnɪr/</code><br><span class="character-portuguese-phonetics">(RÍI BÓT ã su-vã-NÍIR)</span></td></tr>
+                        <!-- 11 -->
+                        <tr><td>Come (Vir)</td><td><strong>Came</strong></td><td>They came to visit us. <button onclick="playAudio('They came to visit us')" class="audio-link">🔊</button><br><span class="translation-line">Eles vieram nos visitar.</span><br><code>/ðeɪ keɪm tə ˈvɪzɪt ʌs/</code><br><span class="character-portuguese-phonetics">(DHÊI KÊIM tã VÊ-zêt ÂS)</span></td></tr>
+                        <!-- 12 -->
+                        <tr><td>Know (Saber)</td><td><strong>Knew</strong></td><td>I knew the answer. <button onclick="playAudio('I knew the answer')" class="audio-link">🔊</button><br><span class="translation-line">Eu sabia a resposta.</span><br><code>/aɪ nuː ði ˈænsər/</code><br><span class="character-portuguese-phonetics">(ÁI NÚU dhí ÉN-sãr)</span></td></tr>
+                        <!-- 13 -->
+                        <tr><td>Think (Pensar)</td><td><strong>Thought</strong></td><td>We thought it was funny. <button onclick="playAudio('We thought it was funny')" class="audio-link">🔊</button><br><span class="translation-line">Nós pensamos que era engraçado.</span><br><code>/wiː θɔːt ɪt wəz ˈfʌni/</code><br><span class="character-portuguese-phonetics">(UÍI THÓT ÊT uãz FÂ-ni)</span></td></tr>
+                        <!-- 14 -->
+                        <tr><td>Say (Dizer)</td><td><strong>Said</strong></td><td>She said hello. <button onclick="playAudio('She said hello')" class="audio-link">🔊</button><br><span class="translation-line">Ela disse olá.</span><br><code>/ʃiː sed həˈloʊ/</code><br><span class="character-portuguese-phonetics">(XÍI SÉD rã-LÔU)</span></td></tr>
+                        <!-- 15 -->
+                        <tr><td>Tell (Contar)</td><td><strong>Told</strong></td><td>He told a story. <button onclick="playAudio('He told a story')" class="audio-link">🔊</button><br><span class="translation-line">Ele contou uma história.</span><br><code>/hiː toʊld ə ˈstɔːri/</code><br><span class="character-portuguese-phonetics">(RÍI TÔULD ã STÓ-ri)</span></td></tr>
+                        <!-- 16 -->
+                        <tr><td>Give (Dar)</td><td><strong>Gave</strong></td><td>I gave him a gift. <button onclick="playAudio('I gave him a gift')" class="audio-link">🔊</button><br><span class="translation-line">Eu dei um presente a ele.</span><br><code>/aɪ ɡeɪv ɪm ə ɡɪft/</code><br><span class="character-portuguese-phonetics">(ÁI GUÊIV îm ã GUÊFT)</span></td></tr>
+                        <!-- 17 -->
+                        <tr><td>Find (Encontrar)</td><td><strong>Found</strong></td><td>We found a nice hotel. <button onclick="playAudio('We found a nice hotel')" class="audio-link">🔊</button><br><span class="translation-line">Nós encontramos um hotel legal.</span><br><code>/wiː faʊnd ə naɪs hoʊˈtel/</code><br><span class="character-portuguese-phonetics">(UÍI FÁUND ã NÁIS rou-TÉL)</span></td></tr>
+                        <!-- 18 -->
+                        <tr><td>Leave (Sair)</td><td><strong>Left</strong></td><td>The train left early. <button onclick="playAudio('The train left early')" class="audio-link">🔊</button><br><span class="translation-line">O trem partiu cedo.</span><br><code>/ðə treɪn left ˈɜːrli/</code><br><span class="character-portuguese-phonetics">(dhã TRÊIN LÉFT ÃR-li)</span></td></tr>
+                        <!-- 19 -->
+                        <tr><td>Feel (Sentir)</td><td><strong>Felt</strong></td><td>She felt tired. <button onclick="playAudio('She felt tired')" class="audio-link">🔊</button><br><span class="translation-line">Ela se sentiu cansada.</span><br><code>/ʃiː felt ˈtaɪərd/</code><br><span class="character-portuguese-phonetics">(XÍI FÉLT TÁI-ãrd)</span></td></tr>
+                        <!-- 20 -->
+                        <tr><td>Sleep (Dormir)</td><td><strong>Slept</strong></td><td>He slept on the plane. <button onclick="playAudio('He slept on the plane')" class="audio-link">🔊</button><br><span class="translation-line">Ele dormiu no avião.</span><br><code>/hiː slept ɑːn ðə pleɪn/</code><br><span class="character-portuguese-phonetics">(RÍI SLÉPT ón dhã PLÊIN)</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="irregular-verbs-practice-table">
+            <h3>13.3 Prática: Afirmativas, Negativas e Interrogativas com Verbos Irregulares</h3>
+            <p>Observe como o verbo se comporta. Na afirmativa, ele muda. Na negativa e interrogativa (com <strong>did</strong>), ele volta ao normal.</p>
+            <div class="table-responsive-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 50%;">Frase em Inglês</th>
+                            <th style="width: 50%;">Tradução + Pronúncia + Áudio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Go -->
+                        <tr><td>(+) She <span class="example-word">went</span> to London. <button onclick="playAudio('She went to London')" class="audio-link">🔊</button></td><td><span class="translation-line">Ela foi para Londres.</span><br><code>/ʃiː went tə ˈlʌndən/</code><br><span class="character-portuguese-phonetics">(XÍI UÊNT tã LÂN-dãn)</span></td></tr>
+                        <tr><td>(-) She <span class="example-word">didn't go</span> to London. <button onclick="playAudio('She didn\'t go to London')" class="audio-link">🔊</button></td><td><span class="translation-line">Ela não foi para Londres.</span><br><code>/ʃiː ˈdɪdnt ɡoʊ tə ˈlʌndən/</code><br><span class="character-portuguese-phonetics">(XÍI DÊ-dãnt GÔU tã LÂN-dãn)</span></td></tr>
+                        <tr><td>(?) <span class="example-word">Did</span> she <span class="example-word">go</span> to London? <button onclick="playAudio('Did she go to London?')" class="audio-link">🔊</button></td><td><span class="translation-line">Ela foi para Londres?</span><br><code>/dɪd ʃiː ɡoʊ tə ˈlʌndən/</code><br><span class="character-portuguese-phonetics">(DÊD xíi GÔU tã LÂN-dãn?)</span></td></tr>
+                        
+                        <!-- See -->
+                        <tr><td>(+) We <span class="example-word">saw</span> a movie. <button onclick="playAudio('We saw a movie')" class="audio-link">🔊</button></td><td><span class="translation-line">Nós vimos um filme.</span><br><code>/wiː sɔː ə ˈmuːvi/</code><br><span class="character-portuguese-phonetics">(UÍI SÓ ã MÚU-vi)</span></td></tr>
+                        <tr><td>(-) We <span class="example-word">didn't see</span> a movie. <button onclick="playAudio('We didn\'t see a movie')" class="audio-link">🔊</button></td><td><span class="translation-line">Nós não vimos um filme.</span><br><code>/wiː ˈdɪdnt siː ə ˈmuːvi/</code><br><span class="character-portuguese-phonetics">(UÍI DÊ-dãnt SÍI ã MÚU-vi)</span></td></tr>
+                        <tr><td>(?) <span class="example-word">Did</span> we <span class="example-word">see</span> a movie? <button onclick="playAudio('Did we see a movie?')" class="audio-link">🔊</button></td><td><span class="translation-line">Nós vimos um filme?</span><br><code>/dɪd wiː siː ə ˈmuːvi/</code><br><span class="character-portuguese-phonetics">(DÊD uíi SÍI ã MÚU-vi?)</span></td></tr>
+
+                        <!-- Have -->
+                        <tr><td>(+) I <span class="example-word">had</span> breakfast. <button onclick="playAudio('I had breakfast')" class="audio-link">🔊</button></td><td><span class="translation-line">Eu tomei café da manhã.</span><br><code>/aɪ hæd ˈbrekfəst/</code><br><span class="character-portuguese-phonetics">(ÁI RÉD BRÉK-fãst)</span></td></tr>
+                        <tr><td>(-) I <span class="example-word">didn't have</span> breakfast. <button onclick="playAudio('I didn\'t have breakfast')" class="audio-link">🔊</button></td><td><span class="translation-line">Eu não tomei café da manhã.</span><br><code>/aɪ ˈdɪdnt hæv ˈbrekfəst/</code><br><span class="character-portuguese-phonetics">(ÁI DÊ-dãnt RÉV BRÉK-fãst)</span></td></tr>
+                        <tr><td>(?) <span class="example-word">Did</span> you <span class="example-word">have</span> breakfast? <button onclick="playAudio('Did you have breakfast?')" class="audio-link">🔊</button></td><td><span class="translation-line">Você tomou café da manhã?</span><br><code>/dɪd juː hæv ˈbrekfəst/</code><br><span class="character-portuguese-phonetics">(DÊD iúu RÉV BRÉK-fãst?)</span></td></tr>
+
+                        <!-- Buy -->
+                        <tr><td>(+) They <span class="example-word">bought</span> a car. <button onclick="playAudio('They bought a car')" class="audio-link">🔊</button></td><td><span class="translation-line">Eles compraram um carro.</span><br><code>/ðeɪ bɔːt ə kɑːr/</code><br><span class="character-portuguese-phonetics">(DHÊI BÓT ã CÁR)</span></td></tr>
+                        <tr><td>(-) They <span class="example-word">didn't buy</span> a car. <button onclick="playAudio('They didn\'t buy a car')" class="audio-link">🔊</button></td><td><span class="translation-line">Eles não compraram um carro.</span><br><code>/ðeɪ ˈdɪdnt baɪ ə kɑːr/</code><br><span class="character-portuguese-phonetics">(DHÊI DÊ-dãnt BÁI ã CÁR)</span></td></tr>
+                        <tr><td>(?) <span class="example-word">Did</span> they <span class="example-word">buy</span> a car? <button onclick="playAudio('Did they buy a car?')" class="audio-link">🔊</button></td><td><span class="translation-line">Eles compraram um carro?</span><br><code>/dɪd ðeɪ baɪ ə kɑːr/</code><br><span class="character-portuguese-phonetics">(DÊD dhêi BÁI ã CÁR?)</span></td></tr>
+
+                        <!-- Eat -->
+                        <tr><td>(+) He <span class="example-word">ate</span> sushi. <button onclick="playAudio('He ate sushi')" class="audio-link">🔊</button></td><td><span class="translation-line">Ele comeu sushi.</span><br><code>/hiː eɪt ˈsuːʃi/</code><br><span class="character-portuguese-phonetics">(RÍI ÊIT SÚ-xi)</span></td></tr>
+                        <tr><td>(-) He <span class="example-word">didn't eat</span> sushi. <button onclick="playAudio('He didn\'t eat sushi')" class="audio-link">🔊</button></td><td><span class="translation-line">Ele não comeu sushi.</span><br><code>/hiː ˈdɪdnt iːt ˈsuːʃi/</code><br><span class="character-portuguese-phonetics">(RÍI DÊ-dãnt ÍIT SÚ-xi)</span></td></tr>
+                        <tr><td>(?) <span class="example-word">Did</span> he <span class="example-word">eat</span> sushi? <button onclick="playAudio('Did he eat sushi?')" class="audio-link">🔊</button></td><td><span class="translation-line">Ele comeu sushi?</span><br><code>/dɪd hiː iːt ˈsuːʃi/</code><br><span class="character-portuguese-phonetics">(DÊD ríi ÍIT SÚ-xi?)</span></td></tr>
+
+                        <!-- Drink -->
+                        <tr><td>(+) You <span class="example-word">drank</span> water. <button onclick="playAudio('You drank water')" class="audio-link">🔊</button></td><td><span class="translation-line">Você bebeu água.</span><br><code>/juː dræŋk ˈwɔːtər/</code><br><span class="character-portuguese-phonetics">(IÚU DRÉNK UÓ-tãr)</span></td></tr>
+                        <tr><td>(-) You <span class="example-word">didn't drink</span> water. <button onclick="playAudio('You didn\'t drink water')" class="audio-link">🔊</button></td><td><span class="translation-line">Você não bebeu água.</span><br><code>/juː ˈdɪdnt drɪŋk ˈwɔːtər/</code><br><span class="character-portuguese-phonetics">(IÚU DÊ-dãnt DRÊNK UÓ-tãr)</span></td></tr>
+                        <tr><td>(?) <span class="example-word">Did</span> you <span class="example-word">drink</span> water? <button onclick="playAudio('Did you drink water?')" class="audio-link">🔊</button></td><td><span class="translation-line">Você bebeu água?</span><br><code>/dɪd juː drɪŋk ˈwɔːtər/</code><br><span class="character-portuguese-phonetics">(DÊD iúu DRÊNK UÓ-tãr?)</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="tarefa-extra">
+            <h4>Tarefa Extra: Reading and Comprehension</h4>
+            <h5>An Unforgettable Trip</h5>
+            <p>
+                Two years ago, my family and I went on an unforgettable trip to Italy. We flew from New York to Rome. The flight was long, but we slept on the plane, so we didn't feel too tired when we arrived. In Rome, we saw many ancient buildings like the Colosseum and the Pantheon. They were amazing!
+            </p>
+            <p>
+                We ate a lot of delicious food. I ate pizza and pasta every day, and my sister ate gelato (Italian ice cream) after every meal. We also drank fantastic coffee. My dad bought a leather jacket, and my mom bought some beautiful glass jewelry. We took hundreds of photos to remember our time there.
+            </p>
+            <p>
+                One day, we got lost in Venice. We walked for hours, but we didn't mind because the city was so beautiful. We found a small restaurant by a canal and had the best dinner of the trip. The waiter told us stories about the history of the building. We felt very welcome. It was a wonderful experience that I will never forget.
+            </p>
+
+            <h4 style="margin-top: 25px;">Quiz</h4>
+            <p><strong>Based on the text, what happened when the family got lost in Venice?</strong></p>
+            <ul class="quiz-options">
+                <li>a) They felt scared and took a taxi back to the hotel.</li>
+                <li>b) They found a small restaurant and had a great dinner.</li>
+                <li>c) They bought a map and found their way immediately.</li>
+                <li>d) They met a famous person on the street.</li>
+                <li>e) They argued with each other about which way to go.</li>
+            </ul>
+        </div>
+
+        <section id="continuar-aprendendo">
+            <h3>Como Continuar Aprendendo? 🚀</h3>
+            <div class="nota-gramatical" style="border-left-color: #27ae60; background-color: #e6f7ef;">
+                <h4 style="color:#27ae60;">Dicas para Memorizar Verbos Irregulares:</h4>
+                <ul class="exercise-list" style="list-style-type: disc;">
+                    <li><strong>Agrupe por Som:</strong> Muitos verbos têm padrões similares (buy-bought, think-thought / sing-sang, drink-drank).</li>
+                    <li><strong>Crie Frases Reais:</strong> Não decore a lista solta. Escreva: "Yesterday I <strong>ate</strong> a sandwich."</li>
+                    <li><strong>Use Flashcards:</strong> Coloque o verbo no presente de um lado e no passado do outro.</li>
+                    <li><strong>Música e Filmes:</strong> Preste atenção em letras de músicas, elas são cheias de verbos no passado!</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="exercicios">
+            <h3>Exercícios Práticos 📝</h3>
+            <div class="secao-exercicios">
+                <h4>Parte 1: Complete com o Passado Irregular</h4>
+                <p>Complete as frases com a forma correta do passado do verbo entre parênteses.</p>
+                <ol class="exercise-list">
+                    <li>Last summer, we <span class="fill-in-blank"></span> (go) to the beach every weekend.</li>
+                    <li>I <span class="fill-in-blank"></span> (see) a beautiful bird in the garden.</li>
+                    <li>She <span class="fill-in-blank"></span> (eat) all the cake!</li>
+                    <li>They <span class="fill-in-blank"></span> (drink) too much soda at the party.</li>
+                    <li>We <span class="fill-in-blank"></span> (have) a lot of fun yesterday.</li>
+                    <li>My father <span class="fill-in-blank"></span> (make) dinner for us.</li>
+                    <li>He <span class="fill-in-blank"></span> (do) his homework before dinner.</li>
+                    <li>You <span class="fill-in-blank"></span> (take) the wrong bus.</li>
+                </ol>
+
+                <h4>Parte 2: Transforme as Frases</h4>
+                <p>Transforme as frases afirmativas em negativas e depois em interrogativas. Lembre-se do "did" e da forma base!</p>
+                <ol class="exercise-list">
+                    <li>He went to the museum.
+                        <br>Negativa: <span class="fill-in-blank"></span>.
+                        <br>Interrogativa: <span class="fill-in-blank"></span>?
+                    </li>
+                    <li>They saw the new movie.
+                        <br>Negativa: <span class="fill-in-blank"></span>.
+                        <br>Interrogativa: <span class="fill-in-blank"></span>?
+                    </li>
+                    <li>She had a good idea.
+                        <br>Negativa: <span class="fill-in-blank"></span>.
+                        <br>Interrogativa: <span class="fill-in-blank"></span>?
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="gabarito-aula">
+            <div class="secao-gabarito">
+                <h4>Gabarito das Questões</h4>
+                <p><strong>Tarefa Extra (Quiz):</strong> A resposta correta é a letra <strong>b) They found a small restaurant and had a great dinner.</strong></p>
+                <p><strong>Parte 1:</strong> 1. went, 2. saw, 3. ate, 4. drank, 5. had, 6. made, 7. did, 8. took.</p>
+                <p><strong>Parte 2:</strong> 1. He didn't go to the museum. / Did he go to the museum? 2. They didn't see the new movie. / Did they see the new movie? 3. She didn't have a good idea. / Did she have a good idea?</p>
+            </div>
+        </section>
+
+        <section id="conclusao">
+            <h3>Conclusão 🥳</h3>
+            <p>Parabéns por enfrentar o desafio dos verbos irregulares! Você aprendeu alguns dos mais comuns e como usá-los para falar sobre viagens inesquecíveis e eventos marcantes do passado. Lembre-se que a prática leva à perfeição com esses verbos.</p>
+            <p>Continue memorizando as formas e usando-as em suas conversas e escritos. A habilidade de usar verbos irregulares corretamente fará uma grande diferença na sua fluência!</p>
+            <p>Na Aula 14: "Ações Concluídas e Não Concluídas – Presente Perfeito (Intro)", vamos começar a explorar um tempo verbal que conecta o passado ao presente. É um passo emocionante! Até lá!</p>
+        </section>
+
+        <!-- Menu Inferior -->
+        <div class="nav-menu">
+            <a href="https://espaco-liberdade.github.io/inglesipa/" class="btn-menu">⬅ Voltar ao Menu</a>
+        </div>
+    </div>
+
+    <script>
+        // Lógica de carregamento de vozes para compatibilidade mobile (Android/iOS)
+        let voices = [];
+        
+        function loadVoices() {
+            // Obtém a lista de vozes disponíveis no sistema
+            voices = window.speechSynthesis.getVoices();
+        }
+
+        // O evento onvoiceschanged é disparado quando a lista de vozes é carregada/alterada
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        // Chamada inicial para tentar carregar vozes imediatamente
+        loadVoices();
+
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                // Interrompe qualquer fala em andamento para não sobrepor
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.85; // Velocidade um pouco mais lenta para didática
+                utterance.lang = 'en-US'; // Define o idioma base como fallback
+
+                // ESTRATÉGIA DE SELEÇÃO DE VOZ PARA MOBILE:
+                // 1. Tenta encontrar uma voz específica 'en-US' (Inglês Americano).
+                // 2. No Android, muitas vezes a voz se chama "Google US English" ou similar.
+                // 3. Se não achar US, tenta qualquer voz que comece com 'en' (Inglês Geral/Britânico).
+                
+                // Primeiro, garanta que temos vozes carregadas (caso o evento não tenha disparado antes)
+                if (voices.length === 0) {
+                    voices = window.speechSynthesis.getVoices();
+                }
+
+                const englishVoice = voices.find(voice => 
+                    voice.lang === 'en-US' && !voice.localService // Tenta priorizar vozes de alta qualidade (rede) se disponível
+                ) || voices.find(voice => 
+                    voice.lang === 'en-US'
+                ) || voices.find(voice => 
+                    voice.lang.startsWith('en')
+                );
+
+                // Se encontrou uma voz compatível, atribui explicitamente
+                if (englishVoice) {
+                    utterance.voice = englishVoice;
+                }
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Seu navegador não suporta a tecnologia de áudio. Tente usar o Chrome ou Safari atualizado.");
+            }
+        }
+    </script>
+</body>
+</html>
